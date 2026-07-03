@@ -1,0 +1,150 @@
+@use "../global" as *;
+
+.p-feature {
+  margin-bottom: 78px;
+}
+
+.p-feature__inner {
+  max-width: 1920px;
+  margin-inline: auto;
+}
+
+
+.p-feature__list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 6.35vw, 122px);
+
+  @include mq("md") {
+    gap: 60px;
+  }
+}
+
+.p-feature__item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+
+  @include mq("md") {
+    flex-direction: column;
+    margin-inline: auto;
+  }
+}
+
+.p-feature__img {
+  max-width: 1050px;
+  width: 54.6%;
+
+  @include mq("md") {
+    width: 100%;
+    max-width: 100%;
+    flex: none;
+    margin-bottom: 40px;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+  }
+}
+
+.p-feature__contents {
+  max-width: 870px;
+  width: 45.4%;
+
+  @include mq("md") {
+    flex: none;
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+/* 左画像item */
+.p-feature__item--left {
+
+  .p-feature__contents {
+    padding-left: clamp(24px, 6.7vw, 130px);
+    padding-right: 24px;
+
+    @include mq("lg") {
+      padding-left: clamp(24px, 3.9vw, 40px);
+    }
+
+    @include mq("md") {
+      padding-inline: 16px;
+    }
+
+    .p-feature__text {
+      margin-bottom: clamp(40px, 3.75vw, 72px);
+
+      @include mq("md") {
+        margin-bottom: 40px;
+      }
+    }
+
+    .p-feature__textarea {
+      max-width: 468px;
+      width: 100%;
+      margin-right: auto;
+
+      @include mq("md") {
+        max-width: 100%;
+        margin: 0;
+      }
+    }
+  }
+}
+
+/* 右画像item */
+.p-feature__item--right {
+  flex-direction: row-reverse;
+
+  @include mq("md") {
+    flex-direction: column;
+  }
+
+  .p-feature__contents {
+    padding-right: clamp(30px, 9vw, 174px);
+    padding-left: 24px;
+
+    @include mq("lg") {
+      padding-right: clamp(30px, 14vw, 70px);
+    }
+
+    @include mq("md") {
+      padding-inline: 16px;
+    }
+
+    .p-feature__text {
+      margin-bottom: 40px;
+    }
+
+    .p-feature__textarea {
+      max-width: 288px;
+      width: 100%;
+      margin-left: auto;
+
+      @include mq("md") {
+        max-width: 100%;
+        margin: 0;
+      }
+    }
+  }
+}
+
+.p-feature__title {
+  font-size: clamp(22px, 1.8vw, 36px);
+  margin-bottom: clamp(40px, 3.4vw, 66px);
+
+  @include mq("md") {
+    margin-bottom: 40px;
+  }
+}
+
+.p-feature__button {
+  @include mq("md") {
+    margin: 0 auto;
+  }
+}
+
+

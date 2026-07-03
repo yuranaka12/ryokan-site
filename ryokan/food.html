@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head prefix="og: https://ogp.me/ns#">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="日本古来の素材と現代的表現を併せ持つ温泉旅館、石井花壇。 伝統的「和」の息づく空間で、至極のひとときをお過ごしください。">
+  <meta property="og:title" content="お料理 - 石井花壇 | 温海温泉旅館【公式サイト】">
+  <meta property="og:description" content="日本古来の素材と現代的表現を併せ持つ温泉旅館、石井花壇。 伝統的「和」の息づく空間で、至極のひとときをお過ごしください。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://example.com/">
+  <meta property="og:image" content="https://example.com/img/ogp.png">
+  <meta name="robots" content="noindex">
+  <title>お料理 - 石井花壇 | 温海温泉旅館【公式サイト】</title>
+  <!-- favicon -->
+  <link rel="shortcut icon" href="./img/favicon.ico">
+  <link rel="shortcut icon" href="./img/favicon.ico" type="image/vnd.microsoft.icon">
+  <link rel="apple-touch-icon" href="./img/apple-touch-icon-180x180.png">
+  <!-- CSS読み込み -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <link rel="stylesheet" href="./css/style.css">
+  <!--========== ▼ パンくず構造化マークアップ ▼ ==========-->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "トップ",
+        "item": "https://example.com/index.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "お料理",
+        "item": "https://example.com/food.html"
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="food-page sub-page">
+  <!--========== ▼ header ▼ ==========-->
+  <header class="l-header">
+    <h1 class="l-header__title">
+      <a href="./index.html">
+        <img class="l-header__logo l-header__logo--top" src="./img/top-header-logo.png" alt="石井花壇">
+        <img class="l-header__logo l-header__logo--fixed" src="./img/sub-header-logo.png" alt="石井花壇">
+      </a>
+    </h1>
+    <div class="l-header__inner">
+      <button id="js-drawer-button" type="button" class="p-header__icon p-drawer-icon" aria-expanded="false">
+        <span class="p-drawer-icon__bar"></span>
+        <span class="p-drawer-icon__bar"></span>
+        <span class="p-drawer-icon__bar"></span>
+      </button>
+      <nav id="js-drawer-content" class="l-header__nav">
+        <ul class="l-header__nav-list">
+          <li class="l-header__nav-item"><a href="./room.html" class="l-header__nav-link">お部屋</a></li>
+          <li class="l-header__nav-item"><a href="./food.html" class="l-header__nav-link">お料理</a></li>
+          <li class="l-header__nav-item"><a href="./onsen.html" class="l-header__nav-link">温泉</a></li>
+          <!-- SP宿泊予約ボタン -->
+          <li class="l-header__nav-item l-header__nav-item--booking">
+            <a href="#booking" class="js-modal-open c-booking-button c-booking-button--sp">宿泊予約</a>
+          </li>
+        </ul>
+      </nav>
+      <!-- PC宿泊予約ボタン -->
+      <a href="#booking" class="js-modal-open c-booking-button c-booking-button--pc">宿泊予約</a>
+    </div>
+  </header>
+  <!--========== ▼ kv ▼ ==========-->
+  <div class="p-sub-kv p-sub-kv--food">
+    <h2 class="p-sub-kv__title">お料理</h2>
+  </div>
+  <!--========== ▼ 宿泊予約モーダル ▼ ==========-->
+  <dialog id="js-booking-modal" class="p-modal">
+    <div class="p-modal__panel">
+      <div class="p-modal__head">
+        <button type="button" class="p-modal__close-icon js-modal-close"><img src="./img/close.png" alt="モーダルを閉じる"></button>
+      </div>
+      <section class="p-booking">
+        <div class="p-booking__title">
+          <h2 class="p-heading__ja">宿泊予約</h2>
+        </div>
+        <form class="p-booking__form">
+          <ul class="p-booking__list">
+            <li class="p-booking__item">
+              <div class="p-form-field">
+                <div class="p-form-field__head">
+                  <label for="booking-name" class="p-form-field__label">お名前</label>
+                </div>
+                <div class="p-form-field__body">
+                  <input class="p-form-text" type="text" name="name" id="booking-name" placeholder="例：石井正悟" required>
+                </div>
+              </div>
+            </li>
+            <li class="p-booking__item">
+              <div class="p-form-field">
+                <div class="p-form-field__head">
+                  <label for="booking-email" class="p-form-field__label">メールアドレス</label>
+                </div>
+                <div class="p-form-field__body">
+                  <input class="p-form-text" type="email" name="email" id="booking-email" placeholder="例：Example@example.com" required>
+                </div>
+              </div>
+            </li>
+            <li class="p-booking__item">
+              <div class="p-form-field">
+                <div class="p-form-field__head">
+                  <label for="booking-plan" class="p-form-field__label">ご希望プラン（空いているプランのみ表示されます）</label>
+                </div>
+                <div class="p-form-field__body">
+                  <select name="plan" id="booking-plan" class="p-form-select">
+                    <option value="">プランを選択してください</option>
+                    <option value="kaiseki">&#9312;【期間限定】海辺の四季旬彩、贅沢美味懐石プラン</option>
+                    <option value="weekday">&#9313;平日に優雅に楽しむ、特別宿泊プラン</option>
+                    <option value="family">&#9314;絶景貸切露天と個室会席を満喫できるファミリープラン</option>
+                  </select>
+                </div>
+              </div>
+            </li>
+            <li class="p-booking__item">
+              <div class="p-form-field">
+                <div class="p-form-field__head">
+                  <label for="js-datepicker" class="p-form-field__label">日時選択</label>
+                </div>
+                <div class="p-form-field__body">
+                  <input class="p-form-text" type="text" name="date" id="js-datepicker" placeholder="日時を選択してください">
+                </div>
+              </div>
+            </li>
+          </ul>
+          <div class="p-booking__button">
+            <button type="submit" class="p-button">送信する</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </dialog>
+  <div class="f-inner">
+    <!--========== ▼パンくずリスト▼ ==========-->
+    <nav class="c-breadcrumb" aria-label="パンくずリスト">
+      <ul class="c-breadcrumb__list">
+        <li class="c-breadcrumb__item"><a href="./index.html" class="c-breadcrumb__link">トップ</a></li>
+        <li class="c-breadcrumb__item" aria-current="page">お料理</li>
+      </ul>
+    </nav>
+    <!--========== ▼ リード文 ▼ ==========-->
+    <div class="c-lead" data-aos="fade" data-aos-duration="2000">
+      <p class="c-lead__text">
+        地元温海の市場で仕入れた食材のみを使った食材をふんだんに使い、<br>大将の技が光る「温海料理」<br>四季ごと、日ごとに変化する味わいを、どうぞご堪能ください。
+      </p>
+    </div>
+    <!--========== ▼ カード ▼ ==========-->
+    <section class="c-card">
+      <ul class="c-card__list">
+        <li class="c-card__item" data-aos="fade-up" data-aos-duration="2000">
+          <div class="c-card__img">
+            <img src="./img/menu01.png" alt="会席料理">
+          </div>
+          <div class="c-card__text-area">
+            <h3 class="c-card__title">地元食材にこだわった会席料理</h3>
+            <p class="c-card__description">
+              みずみずしくほのかに甘い野菜、新鮮で味に深みがある魚介類、肉類。<br>旬の素材をそのままに生かす、経験に裏打ちされた確かな技。<br>四季ごと、日ごとに変化する味わいを、どうぞご堪能ください。
+            </p>
+          </div>
+        </li>
+        <li class="c-card__item c-card__item--reverse" data-aos="fade-up" data-aos-duration="2000">
+          <div class="c-card__img">
+            <img src="./img/menu02.png" alt="魚市場で仕入れた魚介類">
+          </div>
+          <div class="c-card__text-area">
+            <h3 class="c-card__title">温海の漁港で目利きの品を</h3>
+            <p class="c-card__description">
+              石井花壇でお出しする料理はすべて料理長である大将の目利きで、<br>温海の魚市場でその日のうちに仕入れたものを使用しております。<br>日本海の宝玉を十分にお楽しみください。
+            </p>
+          </div>
+        </li>
+        <li class="c-card__item" data-aos="fade-up" data-aos-duration="2000">
+          <div class="c-card__img">
+            <img src="./img/menu03.png" alt="料理人の調理風景">
+          </div>
+          <div class="c-card__text-area">
+            <h3 class="c-card__title">食材が一流、職人も一流</h3>
+            <p class="c-card__description">
+              石井花壇の料理人は料亭で20年経験を積んだものばかり。<br>その時の最も旬な食材を、最高の調理でお届けします。<br>また、お料理への細かいご要望にもお答えできますので、<br>お気軽にお申し付けください。
+            </p>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </div>
+  <!--========== ▼ footer ▼ ==========-->
+  <footer class="l-footer">
+    <div class="l-footer__inner">
+      <nav class="l-footer__nav">
+        <ul class="l-footer__nav-list">
+          <li class="l-footer__nav-item"><a href="./onsen.html">温 泉</a></li>
+          <li class="l-footer__nav-item"><a href="./food.html">お 料 理</a></li>
+          <li class="l-footer__nav-item"><a href="./room.html">お 部 屋</a></li>
+        </ul>
+      </nav>
+      <div class="l-footer__logo">
+        <a href="./index.html"><img src="./img/footer-logo.png" alt="石井花壇"></a>
+      </div>
+      <address class="l-footer__address">
+        <div class="l-footer__location">
+          <p class="l-footer__post">〒000-0000</p>
+          <p class="l-footer__text">山形県鶴岡市xxxxxxxxxxx</p>
+        </div>
+        <div class="l-footer__contact">
+          <p class="l-footer__tel"><a href="tel:00000000000">TEL.000-0000-0000</a></p>
+          <p class="l-footer__fax">FAX.00-0000-0000</p>
+        </div>
+      </address>
+    </div>
+    <div class="l-footer__copyright">
+      <small>Copyright &copy; 石井花壇 All Rights Reserved.</small>
+    </div>
+  </footer>
+  <script src="./js/jquery-3.7.1.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ja.js"></script>
+  <script src="./js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+@use "../global" as *;
+
+/* ====================
+  宿泊予約モーダル
+==================== */
+.p-modal {
+  position: fixed;
+  inset: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  z-index: 9999;
+
+  &::backdrop {
+    background-color: rgba(112, 112, 112, 0.7);
+  }
+
+  /* flatpickr調整 */
+  .flatpickr-calendar {
+    z-index: 2;
+    top: 10% !important;
+    left: 5% !important;
+  }
+}
+
+.p-modal__panel {
+  position: relative;
+  margin: auto;
+  width: min(550px, calc(100vw - 32px));
+  max-width: 100%;
+  max-height: min(600px, calc(100vh - 32px));
+  overflow: auto;
+  background-color: #fff;
+  padding: 27px 60px 50px;
+  overscroll-behavior-y: none;
+
+  @include mq("md") {
+    padding-inline: 30px;
+  }
+}
+
+.p-modal__close-icon {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  img {
+    width: 18px;
+  }
+}
+
+.p-booking__title {
+  text-align: center;
+  padding-bottom: 25px;
+  border-bottom: 1px solid $border-gray;
+  margin-bottom: 33px;
+}
+
+.p-heading__ja {
+  font-size: 20px;
+}
+
+.p-booking__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 64px;
+}
+
+.p-form-field__head {
+  display: flex;
+  align-items: center;
+  margin-bottom: 11px;
+}
+
+.p-form-text,
+.p-form-select {
+  font-size: 14px;
+  color: $black;
+  border: 1px solid $border-gray;
+  background-color: #fff;
+  width: 100%;
+  padding: 7px 10px;
+  background-color: $white;
+  font-size: 14px;
+  color: $black;
+  transition: border-color 0.3s;
+
+  &:hover,
+  &:focus {
+    border-color: $gray;
+    outline: none;
+  }
+
+  &::placeholder {
+    color: $dark-gray;
+  }
+}
+
+
+.p-form-select {
+  appearance: none;
+  background-image: url("../img/select-arrow.svg");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 24px auto;
+  padding-right: 40px;
+}
+
+.p-booking__button {
+  text-align: center;
+}
+
+.p-button {
+  min-width: 198px;
+  padding: 10px 30px;
+  color: $black;
+  border: 1px solid $gray;
+  transition: background-color 0.3s, color 0.3s;
+
+  &:hover {
+    background-color: $black;
+    color: $white;
+  }
+}

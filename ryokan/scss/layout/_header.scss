@@ -1,0 +1,141 @@
+@use "../global" as *;
+
+/* ====================
+  header
+==================== */
+
+/* 初期：透明ヘッダー */
+.l-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: $header-height-pc;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: 20px;
+  transition: background-color .6s ease;
+
+  @include mq("md") {
+    height: $header-height-sp;
+  }
+}
+
+/* スクロール後：白背景固定ヘッダー */
+.l-header.is-fixed {
+  position: fixed;
+  background-color: $white;
+}
+
+/* 下層ページ固定ヘッダー */
+.sub-page .l-header {
+  position: fixed;
+  background-color: $white;
+}
+
+.l-header__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+
+  @include mq("md") {
+    justify-content: flex-end;
+  }
+}
+
+.l-header__title {
+  margin-right: clamp(24px, 6vw, 120px);
+}
+
+.l-header__logo {
+  width: 200px;
+  aspect-ratio: 200 / 40;
+  display: block;
+}
+
+/* トップページ：初期は黒ロゴを隠す */
+.l-header__logo--fixed {
+  display: none;
+}
+
+/* スクロール後：白ロゴを隠す */
+.l-header.is-fixed .l-header__logo--top {
+  display: none;
+}
+
+/* スクロール後：黒ロゴを表示 */
+.l-header.is-fixed .l-header__logo--fixed {
+  display: block;
+}
+
+/* 下層ページ：白ロゴを隠す */
+.sub-page .l-header__logo--top {
+  display: none;
+}
+
+/* 下層ページ：黒ロゴを表示 */
+.sub-page .l-header__logo--fixed {
+  display: block;
+}
+
+
+.l-header__nav {
+  @include mq("md") {
+    display: block;
+    background-color: $black;
+    width: 270px;
+    height: calc(100% - $header-height-sp);
+    position: fixed;
+    right: 0;
+    top: $header-height-sp;
+    padding: 40px;
+    transform: translateX(100%);
+    transition: transform 0.4s;
+
+    &.is-checked {
+      transform: translateX(0);
+    }
+  }
+}
+
+.l-header__nav-list {
+  display: flex;
+  gap: 30px;
+
+  @include mq("md") {
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+}
+
+/* 透明ヘッダー リンク白 */
+.l-header__nav-link {
+  color: $white;
+
+  @include mq("md") {
+    display: inline-block;
+    padding-block: 10px;
+    font-size: 16px;
+  }
+}
+
+/* 白背景 リンク黒 */
+.l-header.is-fixed .l-header__nav-link {
+  color: $black;
+
+  @include mq("md") {
+    color: $white;
+  }
+}
+
+/* 下層ページリンク */
+.sub-page .l-header .l-header__nav-link {
+  color: $black;
+  @include mq("md") {
+    color: $white;
+  }
+}

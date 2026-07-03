@@ -1,0 +1,33 @@
+@use "../global" as *;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: $font-family;
+  color: $black;
+  font-size: $font-size;
+  line-height: $line-height;
+}
+
+a {
+  transition: 0.3s;
+}
+
+a:hover {
+  opacity: 0.6;
+}
+
+/* ====================
+  共通
+==================== */
+.f-inner {
+  padding-inline: 40px;
+  max-width: calc(1180px + 40px * 2);
+  margin-inline: auto;
+
+  @include mq("md") {
+    padding-inline: 16px;
+  }
+}

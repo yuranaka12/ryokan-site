@@ -1,0 +1,57 @@
+@use "../global" as *;
+
+.p-header__icon {
+  display: none;
+
+  @include mq("md") {
+    display: block;
+  }
+}
+
+.p-drawer-icon {
+  @include mq("md") {
+    width: 30px;
+    height: 18px;
+    position: relative;
+
+    /* .drawer-iconに.is-checkedが付いたら.drawer-icon__barを✖に変える */
+    &.is-checked {
+      .p-drawer-icon__bar {
+        &:nth-child(1),
+        &:nth-child(3) {
+          top: 9px;
+        }
+        &:nth-child(1) {
+          transform: rotate(45deg);
+        }
+        &:nth-child(3) {
+          transform: rotate(-45deg);
+        }
+        &:nth-child(2) {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
+.p-drawer-icon__bar {
+  @include mq("md") {
+    position: absolute;
+    width: 30px;
+    height: 2px;
+    left: 0;
+    background-color: $gold;
+    transition: top 0.4s, transform 0.4s;
+
+    &:nth-child(1) {
+      top: 0;
+    }
+    &:nth-child(2) {
+      top: 8px;
+    }
+    &:nth-child(3) {
+      top: 16px;
+    }
+  }
+}

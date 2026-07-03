@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head prefix="og: https://ogp.me/ns#">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="日本古来の素材と現代的表現を併せ持つ温泉旅館、石井花壇。 伝統的「和」の息づく空間で、至極のひとときをお過ごしください。">
+  <meta property="og:title" content="石井花壇 | 温海温泉旅館【公式サイト】">
+  <meta property="og:description" content="日本古来の素材と現代的表現を併せ持つ温泉旅館、石井花壇。 伝統的「和」の息づく空間で、至極のひとときをお過ごしください。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://example.com/">
+  <meta property="og:image" content="https://example.com/img/ogp.png">
+  <meta name="robots" content="noindex">
+  <title>石井花壇 | 温海温泉旅館【公式サイト】</title>
+  <!-- favicon -->
+  <link rel="shortcut icon" href="./img/favicon.ico">
+  <link rel="shortcut icon" href="./img/favicon.ico" type="image/vnd.microsoft.icon">
+  <link rel="apple-touch-icon" href="./img/apple-touch-icon-180x180.png">
+  <!-- CSS読み込み -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="./css/lib/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="top-page">
+  <!--========== ▼ header ▼ ==========-->
+  <header class="l-header">
+    <h1 class="l-header__title">
+      <a href="./index.html">
+        <img class="l-header__logo l-header__logo--top" src="./img/top-header-logo.png" alt="石井花壇">
+        <img class="l-header__logo l-header__logo--fixed" src="./img/sub-header-logo.png" alt="石井花壇">
+      </a>
+    </h1>
+    <div class="l-header__inner">
+      <button id="js-drawer-button" type="button" class="p-header__icon p-drawer-icon" aria-expanded="false">
+        <span class="p-drawer-icon__bar"></span>
+        <span class="p-drawer-icon__bar"></span>
+        <span class="p-drawer-icon__bar"></span>
+      </button>
+      <nav id="js-drawer-content" class="l-header__nav">
+        <ul class="l-header__nav-list">
+          <li class="l-header__nav-item"><a href="./room.html" class="l-header__nav-link">お部屋</a></li>
+          <li class="l-header__nav-item"><a href="./food.html" class="l-header__nav-link">お料理</a></li>
+          <li class="l-header__nav-item"><a href="./onsen.html" class="l-header__nav-link">温泉</a></li>
+          <!-- SP宿泊予約ボタン -->
+          <li class="l-header__nav-item l-header__nav-item--booking">
+            <a href="#booking" class="js-modal-open c-booking-button c-booking-button--sp">宿泊予約</a>
+          </li>
+        </ul>
+      </nav>
+      <!-- PC宿泊予約ボタン -->
+      <a href="#booking" class="js-modal-open c-booking-button c-booking-button--pc">宿泊予約</a>
+    </div>
+  </header>
+  <!--========== ▼ kv ▼ ==========-->
+  <section class="p-kv">
+    <div class="p-kv__slide">
+      <img class="p-kv__img" src="./img/mainbg01.png" alt="和室の縁側から庭園を望む宿泊客">
+      <img class="p-kv__img" src="./img/mainbg02.png" alt="夜の温泉の水景">
+      <img class="p-kv__img" src="./img/mainbg03.png" alt="石畳が続く路地">
+    </div>
+    <h2 class="p-kv__text">
+      <span>頑 張 る 人 の</span>
+      <span>頑 張 ら な い 時 間</span>
+    </h2>
+  </section>
+  <!--========== ▼ 宿泊予約モーダル ▼ ==========-->
+  <dialog id="js-booking-modal" class="p-modal">
+    <div class="p-modal__panel">
+      <div class="p-modal__head">
+        <button type="button" class="p-modal__close-icon js-modal-close"><img src="./img/close.png" alt="モーダルを閉じる"></button>
+      </div>
+      <section class="p-booking">
+        <div class="p-booking__title">
+          <h2 class="p-heading__ja">宿泊予約</h2>
+        </div>
+        <form class="p-booking__form">
+          <ul class="p-booking__list">
+            <li class="p-booking__item">
+              <div class="p-form-field">
+                <div class="p-form-field__head">
+                  <label for="booking-name" class="p-form-field__label">お名前</label>
+                </div>
+                <div class="p-form-field__body">
+                  <input class="p-form-text" type="text" name="name" id="booking-name" placeholder="例：石井正悟" required>
+                </div>
+              </div>
+            </li>
+            <li class="p-booking__item">
+              <div class="p-form-field">
+                <div class="p-form-field__head">
+                  <label for="booking-email" class="p-form-field__label">メールアドレス</label>
+                </div>
+                <div class="p-form-field__body">
+                  <input class="p-form-text" type="email" name="email" id="booking-email" placeholder="例：Example@example.com" required>
+                </div>
+              </div>
+            </li>
+            <li class="p-booking__item">
+              <div class="p-form-field">
+                <div class="p-form-field__head">
+                  <label for="booking-plan" class="p-form-field__label">ご希望プラン（空いているプランのみ表示されます）</label>
+                </div>
+                <div class="p-form-field__body">
+                  <select name="plan" id="booking-plan" class="p-form-select">
+                    <option value="">プランを選択してください</option>
+                    <option value="kaiseki">&#9312;【期間限定】海辺の四季旬彩、贅沢美味懐石プラン</option>
+                    <option value="weekday">&#9313;平日に優雅に楽しむ、特別宿泊プラン</option>
+                    <option value="family">&#9314;絶景貸切露天と個室会席を満喫できるファミリープラン</option>
+                  </select>
+                </div>
+              </div>
+            </li>
+            <li class="p-booking__item">
+              <div class="p-form-field">
+                <div class="p-form-field__head">
+                  <label for="js-datepicker" class="p-form-field__label">日時選択</label>
+                </div>
+                <div class="p-form-field__body">
+                  <input class="p-form-text" type="text" name="date" id="js-datepicker" placeholder="日時を選択してください">
+                </div>
+              </div>
+            </li>
+          </ul>
+          <div class="p-booking__button">
+            <button type="submit" class="p-button">送信する</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </dialog>
+  <!--========== ▼ hero ▼ ==========-->
+  <div class="p-hero">
+    <div class="p-hero__inner f-inner">
+      <div class="p-hero__main-text"
+        data-aos="fade"
+        data-aos-duration="1500"
+        data-aos-delay="0">
+        <p class="p-hero__main">
+          温 海 温 泉 の</p>
+        <p class="p-hero__main">美 し さ に 癒 や さ れ て</p>
+      </div>
+      <p class="p-hero__sub"
+        data-aos="fade"
+        data-aos-duration="1500"
+        data-aos-delay="350">
+          <span>東 北 の 奥 座 敷 で あ る 温 海 温 泉 郷<br>開 湯 は 約
+            <span class="p-num">
+              <span>1</span>
+              <span>3</span>
+              <span>0</span>
+              <span>0</span>
+            </span>年 前 と さ れ 、 役 小 角 が<br class="hidden-sm2">発 見 し た と 伝 え ら れ ま す</span></p>
+      <p class="p-hero__sub"
+        data-aos="fade"
+        data-aos-duration="1500"
+        data-aos-delay="700">
+          石 井 花 壇 は 江 戸 よ り 続 く 由 緒 あ る 旅 館 で<br class="hidden-sm2">ク ラ シ ッ ク な 作 り の 中 に 大 正 ロ マ ン あ ふ れ る<br class="hidden-sm2">内 装 を 残 し て お り ま す</p>
+      <p class="p-hero__sub"
+        data-aos="fade"
+        data-aos-duration="1500"
+        data-aos-delay="1050">
+          圧 倒 的 癒 や し の 空 間 で<br class="hidden-sm2">頑 張 る 現 代 人 に<br class="hidden-sm2">頑 張 ら な い 圧 倒 的 な 非 日 常 を ご 提 供 し ま す</p>
+      <p class="p-hero__name"
+        data-aos="fade"
+        data-aos-duration="1500"
+        data-aos-delay="1400">
+          石 井 花 壇</p>
+    </div>
+  </div>
+  <!--========== ▼ feature ▼ ==========-->
+  <section class="p-feature">
+    <div class="p-feature__inner">
+      <div class="p-feature__cards">
+        <ul class="p-feature__list">
+          <li class="p-feature__item p-feature__item--left" data-aos="fade-up" data-aos-duration="2000">
+            <div class="p-feature__img">
+              <img src="./img/oheya-top.png" alt="障子越しに庭園を望む和の客室">
+            </div>
+            <div class="p-feature__contents" data-aos="fade" data-aos-duration="3000" data-aos-delay="300">
+              <div class="p-feature__textarea">
+                <h2 class="p-feature__title">
+                  喧騒から離れた空間<br>心落ち着く至極のひととき
+                </h2>
+                <p class="p-feature__text">まるで時が止まったかのような、圧倒的な静寂のなかで、<br class="hidden-xl">ひたすらにゆったりと…。<br>最高級の「何もしない時間」をお過ごしください。</p>
+                <a href="./room.html" class="p-feature__button c-button">お部屋について</a>
+              </div>
+            </div>
+          </li>
+          <li class="p-feature__item p-feature__item--right" data-aos="fade-up" data-aos-duration="2000">
+            <div class="p-feature__img">
+              <img src="./img/menu-top.png" alt="霜降り和牛のステーキ">
+            </div>
+            <div class="p-feature__contents" data-aos="fade" data-aos-duration="3000" data-aos-delay="300">
+              <div class="p-feature__textarea">
+                <h2 class="p-feature__title">
+                  出迎えるのは<br>極上の温海料理
+                </h2>
+                <p class="p-feature__text">最も旬の食材を愉しむ、最高の贅沢を<br class="hidden-xl">最高級A5ランクの米沢牛と共に頂く。<br>あなたの人生史に残る「極上の感動」を<br class="hidden-xl">お約束します。</p>
+                <a href="./food.html" class="p-feature__button c-button">料理について</a>
+              </div>
+            </div>
+          </li>
+          <li class="p-feature__item p-feature__item--left" data-aos="fade-up" data-aos-duration="2000">
+            <div class="p-feature__img">
+              <img src="./img/onsen-top.png" alt="源泉かけ流しの温泉">
+            </div>
+            <div class="p-feature__contents" data-aos="fade" data-aos-duration="3000" data-aos-delay="300">
+              <div class="p-feature__textarea">
+                <h2 class="p-feature__title">
+                  疲れ切った身体にやすらぎを<br>温海の源泉に癒やされて
+                </h2>
+                <p class="p-feature__text">古くは弘法大師の病をも治療したと言われる温海の泉質。<br>現代人の疲弊しきった身体を修復する最高級の湯治場として<br class="hidden-xl">ご活用ください。</p>
+                <a href="./onsen.html" class="p-feature__button c-button">温泉について</a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <!--========== ▼ plan ▼ ==========-->
+  <section class="p-plan">
+    <div class="p-plan__inner">
+      <h2 class="p-plan__heading c-heading__h2">おすすめご宿泊プラン</h2>
+      <div class="swiper">
+        <ul class="swiper-wrapper p-plan__list">
+          <li class="swiper-slide p-plan__item">
+            <a href="#" class="p-plan__link">
+              <div class="p-plan__img"><img src="./img/recommended01.png" alt="のどぐろの焼き魚"></div>
+              <h3 class="p-plan__title">朝食付きプラン、日本近海で取れた<br>のどぐろを朝食として…</h3>
+              <p class="p-plan__text">最高級と称されるのどぐろ、正式には「アカ ムツ」と呼ばれる魚、味は独特の上品な味わ いで、焼いても煮ても美味</p>
+            </a>
+          </li>
+          <li class="swiper-slide p-plan__item">
+            <a href="#" class="p-plan__link">
+              <div class="p-plan__img"><img src="./img/recommended02.png" alt="温海蟹を使った蟹料理"></div>
+              <h3 class="p-plan__title">【期間限定】温海蟹をたっぷりと<br>愉しむプラン。</h3>
+              <p class="p-plan__text">温海で水揚げされた蟹は「温海蟹」として知られ、嗜好品として愛されてきました。この宿泊プランでは存分に</p>
+            </a>
+          </li>
+          <li class="swiper-slide p-plan__item">
+            <a href="#" class="p-plan__link">
+              <div class="p-plan__img"><img src="./img/recommended03.png" alt="温海近海で獲れた魚の刺身盛り合わせ"></div>
+              <h3 class="p-plan__title">【平日限定】贅沢美味懐石プラン。<br>海辺の四季旬彩プラン。</h3>
+              <p class="p-plan__text">温海近海で取れた魚を鮮度そのままに舟盛りに してご提供。生きた味をお楽しみください。</p>
+            </a>
+          </li>
+          <li class="swiper-slide p-plan__item">
+            <a href="#" class="p-plan__link">
+              <div class="p-plan__img"><img src="./img/recommended02.png" alt="温海蟹を使った蟹料理"></div>
+              <h3 class="p-plan__title">【期間限定】温海蟹をたっぷりと<br>愉しむプラン。</h3>
+              <p class="p-plan__text">温海で水揚げされた蟹は「温海蟹」として知られ、嗜好品として愛されてきました。この宿泊プランでは存分に</p>
+            </a>
+          </li>
+        </ul>
+        <!-- If we need pagination -->
+        <div class="swiper-pagination"></div>
+
+        <!-- If we need navigation buttons -->
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+      </div>
+    </div>
+  </section>
+  <!--========== ▼ news ▼ ==========-->
+  <section class="p-news">
+    <div class="p-news__inner f-inner">
+      <h2 class="p-news__heading c-heading__h2">お知らせ</h2>
+      <div class="p-news__tab">
+        <ul class="p-news__tab-list">
+          <li class="p-news__tab-item active"><a href="#sales">営業情報</a></li>
+          <li class="p-news__tab-item"><a href="#others">その他</a></li>
+        </ul>
+      </div>
+      <div id="sales" class="p-news__area">
+        <ul class="p-news__area-list">
+          <li class="p-news__area-item">
+            <a href="#" class="p-news__area-link">
+              <img src="./img/news01.png" alt="">
+              <div class="p-news__area-title">
+                <time datetime="2020-12-24">2020.12.24</time>
+                <p>年末最後の営業日は27日になります。</p>
+              </div>
+            </a>
+          </li>
+          <li class="p-news__area-item">
+            <a href="#" class="p-news__area-link">
+              <img src="./img/news02.png" alt="">
+              <div class="p-news__area-title">
+                <time datetime="2020-12-24">2020.12.24</time>
+                <p>年末最後の営業日のお知らせ</p>
+              </div>
+            </a>
+          </li>
+          <li class="p-news__area-item">
+            <a href="#" class="p-news__area-link">
+              <img src="./img/news01.png" alt="">
+              <div class="p-news__area-title">
+                <time datetime="2020-12-11">2020.12.11</time>
+                <p>12.21は臨時休業とさせていただきますので、よろしくお願いします。</p>
+              </div>
+            </a>
+          </li>
+          <li class="p-news__area-item">
+            <a href="#" class="p-news__area-link">
+              <img src="./img/news01.png" alt="">
+              <div class="p-news__area-title">
+                <time datetime="2020-12-24">2020.12.24</time>
+                <p>年末最後の営業日のお知らせ</p>
+              </div>
+            </a>
+          </li>
+          <li class="p-news__area-item">
+            <a href="#" class="p-news__area-link">
+              <img src="./img/news02.png" alt="">
+              <div class="p-news__area-title">
+                <time datetime="2020-12-01">2020.12.01</time>
+                <p>和室の改装を行いますため、12.10はお休みさせていただきます。</p>
+              </div>
+            </a>
+          </li>
+          <li class="p-news__area-item">
+            <a href="#" class="p-news__area-link">
+              <img src="./img/news01.png" alt="">
+              <div class="p-news__area-title">
+                <time datetime="2020-12-24">2020.12.24</time>
+                <p>年末最後の営業日のお知らせ</p>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div id="others" class="p-news__area" hidden>
+        <ul class="p-news__area-list">
+          <li class="p-news__area-item">
+            <a href="#" class="p-news__area-link">
+              <img src="./img/news01.png" alt="">
+              <div class="p-news__area-title">
+                <time datetime="2020-12-24">2020.12.24</time>
+                <p>お客様の声を掲載しました。</p>
+              </div>
+            </a>
+          </li>
+          <li class="p-news__area-item">
+            <a href="#" class="p-news__area-link">
+              <img src="./img/news01.png" alt="">
+              <div class="p-news__area-title">
+                <time datetime="2020-12-01">2020.12.01</time>
+                <p>周辺観光スポットの情報を更新しました。</p>
+              </div>
+            </a>
+          </li>
+          <li class="p-news__area-item">
+            <a href="#" class="p-news__area-link">
+              <img src="./img/news02.png" alt="">
+              <div class="p-news__area-title">
+                <time datetime="2020-11-11">2020.11.11</time>
+                <p>冬季限定の特別料理コースの提供を開始いたしました。</p>
+              </div>
+            </a>
+          </li>
+          <li class="p-news__area-item">
+            <a href="#" class="p-news__area-link">
+              <img src="./img/news01.png" alt="">
+              <div class="p-news__area-title">
+                <time datetime="2020-10-01">2020.10.01</time>
+                <p>館内ロビーに季節の装飾を施しました。ご来館の際はぜひお楽しみください。</p>
+              </div>
+            </a>
+          </li>
+          <li class="p-news__area-item">
+            <a href="#" class="p-news__area-link">
+              <img src="./img/news02.png" alt="">
+              <div class="p-news__area-title">
+                <time datetime="2020-03-01">2020.03.01</time>
+                <p>春の新プランを公開しました。</p>
+              </div>
+            </a>
+          </li>
+          <li class="p-news__area-item">
+            <a href="#" class="p-news__area-link">
+              <img src="./img/news01.png" alt="">
+              <div class="p-news__area-title">
+                <time datetime="2020-02-24">2020.02.24</time>
+                <p>ホームページをリニューアルしました。</p>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <!--========== ▼ access ▼ ==========-->
+  <section class="p-access">
+    <div class="p-access__inner f-inner">
+      <h2 class="p-access__heading c-heading__h2">アクセス</h2>
+      <div class="p-access__wrap">
+        <div class="p-access__img">
+          <img src="./img/acess.png" alt="雪景色の中に佇む石井花壇の外観">
+        </div>
+        <dl class="p-access__list">
+          <dt class="p-access__item-name">住所</dt>
+          <dd class="p-access__item-info address">〒000-0000<br>山形県鶴岡市xxxxxxxxxx</dd>
+          <dt class="p-access__item-name">TEL/FAX</dt>
+          <dd class="p-access__item-info">000-0000-0000/00-0000-0000</dd>
+          <dt class="p-access__item-name">営業時間</dt>
+          <dd class="p-access__item-info">14:00-23:00</dd>
+          <dd class="p-access__item-note">4名以上のご予約の場合は、最寄り駅の「鶴岡駅」より送迎が可能ですので、<br class="hidden-xxl">ご連絡ください。</dd>
+        </dl>
+      </div>
+      <div class="p-access__map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d24933.88380692339!2d139.5779609015891!3d38.63196604401667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5f8c6dbd6c03ae15%3A0x10bc5da99bc816ef!2z5bGx5b2i55yM6ba05bKh5biC5rip5rW3!5e0!3m2!1sja!2sjp!4v1769358135801!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+  <!--========== ▼ footer ▼ ==========-->
+  <footer class="l-footer">
+    <div class="l-footer__inner">
+      <nav class="l-footer__nav">
+        <ul class="l-footer__nav-list">
+          <li class="l-footer__nav-item"><a href="./onsen.html">温 泉</a></li>
+          <li class="l-footer__nav-item"><a href="./food.html">お 料 理</a></li>
+          <li class="l-footer__nav-item"><a href="./room.html">お 部 屋</a></li>
+        </ul>
+      </nav>
+      <div class="l-footer__logo">
+        <a href="./index.html"><img src="./img/footer-logo.png" alt="石井花壇"></a>
+      </div>
+      <address class="l-footer__address">
+        <div class="l-footer__location">
+          <p class="l-footer__post">〒000-0000</p>
+          <p class="l-footer__text">山形県鶴岡市xxxxxxxxxxx</p>
+        </div>
+        <div class="l-footer__contact">
+          <p class="l-footer__tel"><a href="tel:00000000000">TEL.000-0000-0000</a></p>
+          <p class="l-footer__fax">FAX.00-0000-0000</p>
+        </div>
+      </address>
+    </div>
+    <div class="l-footer__copyright">
+      <small>Copyright &copy; 石井花壇 All Rights Reserved.</small>
+    </div>
+  </footer>
+  <script src="./js/jquery-3.7.1.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="./js/lib/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ja.js"></script>
+  <script src="./js/script.js"></script>
+</body>
+</html>

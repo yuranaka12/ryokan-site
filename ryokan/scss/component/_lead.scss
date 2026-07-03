@@ -1,0 +1,19 @@
+@use "../global" as *;
+
+.c-lead {
+  margin-bottom: 75px;
+  text-align: center;
+
+  @include mq("md") {
+    margin-bottom: 64px;
+  }
+}
+
+.c-lead__text {
+  line-height: 2;
+
+  @include mq("md") {
+    line-height: 1.7;
+  }
+}
+

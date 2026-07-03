@@ -1,0 +1,56 @@
+@use "../global" as *;
+
+.p-effect {
+  padding-top: 92px;
+  padding-bottom: 74px;
+  margin-bottom: 96px;
+  @include border-top;
+  @include border-bottom;
+
+  @include mq("md") {
+    padding-top: 46px;
+    padding-bottom: 60px;
+    margin-bottom: 80px;
+  }
+}
+
+.p-effect__title {
+  font-size: 26px;
+  text-align: center;
+  line-height: 1.23;
+  margin-bottom: 46px;
+
+  @include mq("md") {
+    font-size: 22px;
+  }
+}
+
+.p-effect__list {
+  max-width: 880px;
+  margin-inline: auto;
+}
+
+.p-effect__row {
+  display: flex;
+  padding: 16px 0;
+  @include border-bottom;
+  font-size: 15px;
+
+  &:first-child {
+    @include border-top;
+  }
+
+
+  dt {
+    width: 220px;
+    flex-shrink: 0;
+
+    @include mq("md") {
+      width: 100px;
+    }
+  }
+
+  dd {
+    flex-grow: 1;
+  }
+}

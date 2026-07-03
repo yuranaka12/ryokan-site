@@ -1,0 +1,16 @@
+@use "sass:map";
+@use "./variables" as *;
+
+@mixin mq($breakpoint: md) {
+  @media #{map.get($breakpoints, $breakpoint)} {
+    @content;
+  }
+}
+
+@mixin border-top {
+  border-top: 1px solid $border-gray;
+}
+
+@mixin border-bottom {
+  border-bottom: 1px solid $border-gray;
+}

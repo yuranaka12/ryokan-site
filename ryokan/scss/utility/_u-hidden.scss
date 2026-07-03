@@ -1,0 +1,52 @@
+@use "../global" as *;
+
+/* ====================
+  非表示
+==================== */
+@include mq("sm") {
+  .hidden-sm {
+    display: none;
+  }
+}
+
+@include mq("sm2") {
+  .hidden-sm2 {
+    display: none;
+  }
+}
+
+@include mq("md") {
+  .hidden-md {
+    display: none;
+  }
+}
+
+@include mq("lg") {
+  .hidden-lg {
+    display: none;
+  }
+}
+
+@include mq("xl") {
+  .hidden-xl {
+    display: none;
+  }
+}
+
+@include mq("xl2") {
+  .hidden-xl2 {
+    display: none;
+  }
+}
+
+@include mq("xxl") {
+  .hidden-xxl {
+    display: none;
+  }
+}
+
+@include mq("xxxl") {
+  .hidden-xxxl {
+    display: none;
+  }
+}

@@ -1,0 +1,106 @@
+@use "../global" as *;
+
+.p-plan {
+  background: url(../img/bg02.png) no-repeat center / cover;
+  margin-bottom: 60px;
+}
+
+.p-plan__inner {
+  padding-top: 60px;
+  padding-bottom: 100px;
+  padding-inline: 16px;
+
+  @include mq("md") {
+    padding-bottom: 60px;
+  }
+}
+
+.p-plan__heading {
+  margin-bottom: 59px;
+
+  @include mq("md") {
+    margin-bottom: 40px;
+  }
+}
+
+.p-plan__img {
+  margin-bottom: 30px;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    display: block;
+    transition: transform 0.5s;
+  }
+}
+
+.p-plan__link {
+  &:hover {
+    opacity: 1;
+
+    .p-plan__img img {
+      transform: scale(1.1);
+    }
+
+    @include mq("md") {
+      .p-plan__img img {
+        transform: none;
+      }
+    }
+  }
+}
+
+.p-plan__title {
+  margin-bottom: 30px;
+  font-size: 20px;
+}
+
+.swiper {
+  max-width: 1280px;
+  padding: 0 50px 41px;
+  margin-inline: auto;
+}
+
+.swiper-slide {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.p-plan .swiper-button-prev,
+.p-plan .swiper-button-next {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: $black;
+  margin-top: -100px;
+
+  svg {
+    display: none;
+  }
+}
+
+
+.swiper-button-prev::after,
+.swiper-button-next::after {
+  position: absolute;
+  top: 40%;
+  left: 38%;
+  width: 8px;
+  height: 8px;
+  content: "";
+  transform: rotate(45deg);
+  border-top: 2px solid #fff;
+  border-right: 2px solid #fff;
+}
+
+.swiper-button-prev::after {
+  top: 40%;
+  left: 44%;
+  transform: rotate(-135deg);
+}
+
+.swiper-pagination-bullet-active {
+  background-color: $gold;
+}
+

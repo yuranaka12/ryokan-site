@@ -1,0 +1,28 @@
+@use "../global" as *;
+
+.c-breadcrumb {
+  margin-top: 34px;
+  margin-bottom: 92px;
+}
+
+.c-breadcrumb__list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.c-breadcrumb__item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  &:not(:last-child) {
+    &::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      background: no-repeat center / contain
+      url("data:image/svg+xml,%3Csvg%20viewBox%3D%22-77%200%20512%20512%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M98%20460L64%20426%20227%20262%2064%2098%2098%2064%20294%20262%2098%20460Z%22/%3E%3C/svg%3E");
+    }
+  }
+}

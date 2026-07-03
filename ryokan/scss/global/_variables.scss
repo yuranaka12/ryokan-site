@@ -1,0 +1,27 @@
+$font-family: "Times New Roman", "游明朝", "Yu Mincho", "游明朝体", "YuMincho", "ヒラギノ明朝 Pro W3", "Hiragino Mincho Pro", "HiraMinProN-W3", "HGS明朝E", "ＭＳ Ｐ明朝", "MS PMincho", serif;
+
+$font-size: 16px;
+$line-height: 1.5;
+
+$black: #000000;
+$white: #FFFFFF;
+$gold: #978F10;
+$gray: #707070;
+$dark-gray: #797878;
+$right-gray: #F6F6F6;
+$border-gray: #E7E7E7;
+
+$header-height-sp: 60px;
+$header-height-pc: 80px;
+
+$breakpoints: (
+  sm: "screen and (max-width: 375px)",
+  sm2: "screen and (max-width: 500px)",
+  md: "screen and (max-width: 768px)",
+  md2: "screen and (max-width: 870px)",
+  lg: "screen and (max-width: 1024px)",
+  xl: "screen and (max-width: 1200px)",
+  xl2: "screen and (max-width: 1275px)",
+  xxl: "screen and (max-width: 1440px)",
+  xxxl: "screen and (max-width: 1500px)"
+);

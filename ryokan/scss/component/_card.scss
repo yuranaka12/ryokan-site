@@ -1,0 +1,144 @@
+@use "../global" as *;
+
+.c-card {
+  margin-bottom: 150px;
+
+  @include mq("md") {
+    margin-bottom: 80px;
+  }
+}
+
+.onsen-page {
+  .c-card {
+    margin-bottom: 156px;
+
+    @include mq("md") {
+      margin-bottom: 80px;
+    }
+  }
+}
+
+.c-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: 84px;
+
+  @include mq("md") {
+    gap: 64px;
+  }
+}
+
+.c-card__item {
+  display: flex;
+  position: relative;
+  z-index: 0;
+
+  @include mq("md") {
+    flex-direction: column;
+  }
+}
+
+.c-card__img {
+  max-width: 525px;
+  width: 44.5%;
+  margin-right: -158px;
+  position: relative;
+  z-index: 1;
+
+  img {
+    width: 100%;
+    display: block;
+  }
+
+  @include mq("md") {
+    max-width: none;
+    width: 100%;
+    margin-inline: auto;
+  }
+}
+
+.c-card__text-area {
+  background: url(../img/bg.png) no-repeat center / cover;
+  margin-top: 58px;
+  min-height: 381px;
+  padding: 57px 4% 57px clamp(190px, 20vw, 238px);
+  flex: 1;
+
+  @include mq("md") {
+    width: 100%;
+    margin-top: 0;
+    padding: 40px 24px;
+    min-height: 290px;
+  }
+}
+
+/* 偶数item反転 */
+.c-card__item--reverse {
+  flex-direction: row-reverse;
+
+  @include mq("md") {
+    flex-direction: column;
+  }
+
+  .c-card__img {
+    margin-left: -158px;
+    margin-right: 0;
+
+    @include mq("md") {
+      margin-inline: auto;
+    }
+  }
+
+  .c-card__text-area {
+    padding: 57px clamp(176px, 20vw, 208px) 57px 5%;
+
+    @include mq("md") {
+      padding: 40px 24px;
+    }
+  }
+
+}
+
+.c-card__title {
+  font-size: clamp(22px, 1.25vw, 24px);
+  margin-bottom: 46px;
+
+  @include mq("md") {
+    margin-bottom: 36px;
+    font-size: 22px;
+  }
+}
+
+.c-card__description {
+  line-height: 2;
+
+  @include mq("md") {
+    line-height: 1.7;
+  }
+}
+
+.c-card__notes {
+  margin-top: 47px;
+  font-size: 14px;
+  line-height: 1.5;
+
+  @include mq("md") {
+    margin-top: 36px;
+  }
+}
+
+.c-card__notes-item {
+  position: relative;
+  padding-left: 16px;
+  line-height: 1.5;
+
+  &::before {
+    content: "＊";
+    position: absolute;
+    left: 0;
+  }
+
+  @include mq("md") {
+    line-height: 1.5;
+  }
+}

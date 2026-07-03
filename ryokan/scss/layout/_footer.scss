@@ -1,0 +1,81 @@
+@use "../global" as *;
+
+.l-footer__inner {
+  background: url(../img/bg3.png) no-repeat center / cover;
+  padding: 62px 16px 58px;
+}
+
+.l-footer__nav {
+  margin-bottom: 93px;
+}
+
+.l-footer__nav-list {
+  display: flex;
+  justify-content: center;
+  gap: 34px;
+}
+
+.l-footer__nav-item {
+  writing-mode: vertical-rl;
+  line-height: 1;
+  font-size: 18px;
+}
+
+.l-footer__logo {
+  margin-bottom: 70px;
+
+  img {
+    width: 145px;
+    display: block;
+    margin: 0 auto;
+  }
+}
+
+.l-footer__address {
+  text-align: center;
+  font-style: normal;
+}
+
+.l-footer__location {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 18px;
+
+  @include mq("md") {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+.l-footer__text {
+  letter-spacing: 2.88px;
+}
+
+.l-footer__contact {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.l-footer__tel {
+  a[href^="tel:"] {
+    pointer-events: none;
+
+    @include mq("md") {
+      text-decoration: underline;
+      pointer-events: auto;
+    }
+  }
+}
+
+.l-footer__copyright {
+  background-color: $black;
+  text-align: center;
+  padding: 22px;
+
+  small {
+    color: $white;
+  }
+}
+
